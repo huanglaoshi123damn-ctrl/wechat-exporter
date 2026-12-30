@@ -51,7 +51,7 @@ def report_startup_error(text: str):
         ctypes.windll.user32.MessageBoxW(
             0,
             f'程序启动失败，详情已写入：\n{log_path}\n\n{text[-800:]}',
-            '微信聊天记录导出',
+            '聊记智能体',
             0x10,
         )
     except Exception:
@@ -63,7 +63,7 @@ def show_message(text: str):
     try:
         import ctypes
         ctypes.windll.user32.MessageBoxW(
-            0, text, '微信聊天记录导出', 0x40)
+            0, text, '聊记智能体', 0x40)
     except Exception:
         print(text, flush=True)
 
@@ -193,7 +193,7 @@ def _run():
         else:
             import webview
             webview.create_window(
-                '聊天智能体', url, width=1440, height=900,
+                '聊记智能体', url, width=1440, height=900,
                 min_size=(1080, 700), background_color='#f4f6f8')
             webview.start()
     except KeyboardInterrupt:

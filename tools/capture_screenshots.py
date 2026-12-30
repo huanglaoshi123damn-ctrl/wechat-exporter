@@ -291,7 +291,7 @@ def main():
         raise SystemExit('webui/dist 不存在，请先在 webui 目录执行 npm run build')
     httpd = serve_dist()
     with sync_playwright() as p:
-        browser = p.chromium.launch()
+        browser = p.chromium.launch(channel='msedge')
         ctx = browser.new_context(viewport={'width': 1280, 'height': 800},
                                   device_scale_factor=2, locale='zh-CN')
         page = ctx.new_page()

@@ -6,6 +6,7 @@
 
 ### 新增
 
+- 品牌定位统一为“聊记智能体”，明确 WeChat Exporter 作为底层数据导出与解密项目。
 - 新增“聊记智能体”默认界面：直接读取 wechat-exporter 已解密的账号与会话，
   左侧勾选联系人或群，右侧直接问答，不再要求先导入导出文件夹。
 - 新增 OpenAI-compatible 模型连接与自动探测，支持 DeepSeek、Ollama / LM Studio；

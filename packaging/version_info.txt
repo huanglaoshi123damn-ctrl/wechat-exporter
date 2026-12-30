@@ -18,12 +18,12 @@ VSVersionInfo(
           '080404B0',
           [
             StringStruct('CompanyName', 'TangGod991021'),
-            StringStruct('FileDescription', '微信聊天记录导出'),
+            StringStruct('FileDescription', '聊记智能体（基于 WeChat Exporter）'),
             StringStruct('FileVersion', '0.3.6'),
             StringStruct('InternalName', 'WeChatExporter'),
             StringStruct('LegalCopyright', 'MIT License © 2026 TangGod991021'),
             StringStruct('OriginalFilename', 'WeChatExporter.exe'),
-            StringStruct('ProductName', 'WeChat Exporter'),
+            StringStruct('ProductName', '聊记智能体'),
             StringStruct('ProductVersion', '0.3.6'),
           ],
         )

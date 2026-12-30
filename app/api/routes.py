@@ -204,7 +204,7 @@ def account_state(cfg, account):
 
 def create_app(token: str = ''):
     tools.ensure_tools_on_path()
-    app = FastAPI(title='微信聊天记录导出', version=__version__)
+    app = FastAPI(title='聊记智能体', version=__version__)
     mgr = JobManager(log_file=Path(BASE_DIR) / '运行日志.log')
     sync_mgr = live_sync.LiveSyncManager()
     app.state.mgr = mgr

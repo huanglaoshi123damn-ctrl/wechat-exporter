@@ -650,7 +650,7 @@ onMounted(() => {
             </svg>
           </div>
           <div>
-            <div class="title">微信聊天记录导出</div>
+            <div class="title">聊记智能体</div>
             <div class="sub">本地处理 · 不上传 · v{{ boot?.version || '0.1.0' }}</div>
           </div>
         </div>
