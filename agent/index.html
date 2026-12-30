@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="light" />
+  <title>聊记智能体 · 聊天记录问答</title>
+  <link rel="stylesheet" href="/agent-assets/agent.css?v=history-1" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">聊</div>
+        <div class="brand-copy">
+          <h1>聊记智能体</h1>
+          <p>把聊天记录变成一个能对话的智能体 · 选中联系人或群，直接问</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button id="model-pill" class="status-pill" type="button" title="查看本地模型状态">
+          <span class="status-dot"></span><span id="model-status-text">检测本地模型…</span>
+        </button>
+        <button id="export-btn" class="quiet-btn" type="button">导出 / 备份</button>
+        <button id="settings-btn" class="quiet-btn" type="button">设置</button>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <aside class="chat-sidebar">
+        <div class="account-picker">
+          <label for="account-select">微信账号</label>
+          <select id="account-select"></select>
+          <button id="prepare-retry-btn" class="prepare-retry hidden" type="button">重新准备此账号</button>
+        </div>
+
+        <div class="sidebar-tabs" role="group" aria-label="侧栏视图">
+          <button id="contacts-tab" type="button" aria-pressed="true">选择聊天</button>
+          <button id="history-tab" type="button" aria-pressed="false">历史对话</button>
+        </div>
+        <div id="contacts-panel" class="sidebar-view">
+          <div class="sidebar-head">
+            <div>
+              <h2>选择聊天</h2>
+              <p>只分析你勾选的会话</p>
+            </div>
+            <span id="session-count" class="count-badge">—</span>
+          </div>
+
+          <label class="search-box">
+            <span class="search-icon">⌕</span>
+            <input id="chat-search" type="search" placeholder="搜索联系人 / 群名 / 成员" autocomplete="off" />
+          </label>
+
+          <div class="filter-row" id="filter-row">
+            <button class="filter active" data-filter="all" type="button">全部</button>
+            <button class="filter" data-filter="group" type="button">群聊</button>
+            <button class="filter" data-filter="contact" type="button">联系人</button>
+            <button id="select-all-btn" class="filter action-filter" type="button">全选</button>
+          </div>
+
+          <div id="chat-list" class="chat-list" aria-live="polite"></div>
+          <div id="chat-loading" class="list-state hidden">正在读取聊天…</div>
+          <div id="chat-empty" class="list-state hidden">没有找到聊天</div>
+
+          <div class="sidebar-footer">
+            <span id="selected-count">未选择</span>
+            <button id="clear-selection-btn" class="text-btn" type="button">清空</button>
+          </div>
+        </div>
+        <section id="history-panel" class="sidebar-view hidden" aria-label="历史对话">
+          <button id="history-new" class="history-new" type="button">＋ 新建对话</button>
+          <label class="search-box">
+            <span class="search-icon" aria-hidden="true">⌕</span>
+            <input id="history-search" type="search" placeholder="搜索历史对话或聊天对象" aria-label="搜索历史对话或聊天对象" autocomplete="off" />
+          </label>
+          <div id="history-list" class="history-list"></div>
+          <div id="history-status" class="list-state" role="status"></div>
+        </section>
+      </aside>
+
+      <section class="conversation-panel">
+        <div class="conversation-head">
+          <div class="conversation-title">
+            <div class="mini-mark">✦</div>
+            <div>
+              <h2 id="conversation-title">聊天智能体</h2>
+              <p id="conversation-subtitle">从左边勾选聊天，然后开始提问</p>
+            </div>
+          </div>
+          <div class="conversation-actions">
+            <span id="scope-badge" class="scope-badge">仅选中聊天</span>
+            <button id="history-scope" class="text-btn hidden" type="button">修改对象</button>
+            <button id="history-rename" class="text-btn hidden" type="button">重命名</button>
+            <button id="history-delete" class="text-btn hidden" type="button">删除</button>
+            <button id="new-chat-btn" class="text-btn" type="button">新对话</button>
+          </div>
+        </div>
+
+        <div id="welcome-state" class="welcome-state">
+          <div class="welcome-icon">聊</div>
+          <h2>先选择聊天，再像聊天一样提问</h2>
+          <p>它只会读取你勾选的那几段聊天记录来回答。换个联系人或群聊，答案也会跟着变。</p>
+          <div class="suggestions">
+            <button type="button" data-prompt="帮我梳理这个客户想要什么">帮我梳理这个客户想要什么</button>
+            <button type="button" data-prompt="整理出待办和安排">整理出待办和安排</button>
+            <button type="button" data-prompt="找出里面的联系方式">找出里面的联系方式</button>
+            <button type="button" data-prompt="这段聊天里的关键人物有谁">这段聊天里的关键人物有谁</button>
+            <button type="button" data-prompt="总结这段聊天里提到的重要事项">总结重要事项</button>
+          </div>
+          <div id="readiness-hint" class="readiness-hint"></div>
+        </div>
+
+        <div id="turn-list" class="turn-list" aria-live="polite"></div>
+
+        <div class="composer-wrap">
+          <form id="question-form" class="composer">
+            <textarea id="question-input" rows="2" maxlength="1000" placeholder="例如：帮我梳理这个客户想要什么、整理待办、找出联系方式…"></textarea>
+            <button id="send-btn" class="send-btn" type="submit" aria-label="发送">↑</button>
+          </form>
+          <div class="composer-note">
+            <span id="composer-note-text">基于你选中的聊天记录作答</span>
+            <span id="evidence-note"></span>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="settings-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <h2 id="settings-title">连接模型</h2>
+          <p>支持 DeepSeek，也支持 Ollama、LM Studio 等本机 OpenAI-compatible 服务。</p>
+        </div>
+        <button id="settings-close" class="icon-btn" type="button">×</button>
+      </div>
+      <label class="field-label" for="llm-provider">模型服务</label>
+      <select id="llm-provider" class="text-input">
+        <option value="deepseek">DeepSeek</option>
+        <option value="local">本机 Ollama / LM Studio</option>
+        <option value="custom">其他 OpenAI-compatible 服务</option>
+      </select>
+      <div id="privacy-banner" class="privacy-banner">选择 DeepSeek 后，聊天选段会发送到 DeepSeek。请确认后再启用。</div>
+      <label class="field-label" for="llm-base-input">模型地址</label>
+      <input id="llm-base-input" class="text-input" type="url" placeholder="例如 https://api.deepseek.com/v1" />
+      <label class="field-label" for="llm-key-input">API Key</label>
+      <input id="llm-key-input" class="text-input" type="password" autocomplete="off" placeholder="输入 DeepSeek Key；已保存时留空即可" />
+      <div id="key-help" class="modal-help">Key 只保存在本机 config.json，不回传给前端，也不会写入日志。</div>
+      <label class="field-label" for="llm-model-input">模型名称</label>
+      <input id="llm-model-input" class="text-input" type="text" placeholder="例如 deepseek-chat" />
+      <div class="modal-help">没有填写模型名称时，会自动选择服务返回的第一个模型。</div>
+      <label id="remote-consent" class="consent-row"><input id="allow-remote-checkbox" type="checkbox" /> 我确认允许把本次勾选范围内的聊天选段发送到该云端服务</label>
+      <div id="settings-status" class="settings-status"></div>
+      <div class="modal-actions">
+        <button id="settings-save" class="primary-btn" type="button">保存并检测</button>
+        <button id="settings-cancel" class="secondary-btn" type="button">取消</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status"></div>
+  <dialog id="history-dialog" class="history-dialog">
+    <form id="history-edit-form">
+      <h2 id="history-dialog-title"></h2>
+      <p id="history-dialog-note"></p>
+      <label id="history-title-field">对话名称 <input id="history-title-input" type="text" maxlength="80" /></label>
+      <div class="history-dialog-actions">
+        <button id="history-cancel" class="quiet-btn" type="button">取消</button>
+        <button id="history-confirm" class="quiet-btn" type="submit">保存</button>
+      </div>
+    </form>
+  </dialog>
+  <script src="/agent-assets/agent.js?v=history-1"></script>
+</body>
+</html>
