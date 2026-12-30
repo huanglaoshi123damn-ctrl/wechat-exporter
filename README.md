@@ -254,6 +254,9 @@ docs/                  # 架构、使用、开发文档
 ## 开发与测试
 
 ```bash
+# 安装开发与测试依赖
+.venv\Scripts\pip install -r requirements-dev.txt
+
 # 富消息解析测试（离线，使用合成数据）
 .venv\Scripts\python tests\test_parser.py
 

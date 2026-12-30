@@ -15,7 +15,13 @@ def main():
     for path in files:
         name = os.path.basename(path)
         print(f'=== {name} ===', flush=True)
-        r = subprocess.run([sys.executable, path], cwd=ROOT)
+        with open(path, 'r', encoding='utf-8') as handle:
+            source = handle.read()
+        if "if __name__ == '__main__':" in source:
+            command = [sys.executable, path]
+        else:
+            command = [sys.executable, '-m', 'pytest', '-q', path]
+        r = subprocess.run(command, cwd=ROOT)
         if r.returncode != 0:
             failed.append(name)
     print()

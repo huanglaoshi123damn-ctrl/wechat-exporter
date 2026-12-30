@@ -11,7 +11,7 @@
 
 ```bash
 python -m venv .venv
-.venv\Scripts\pip install -r requirements.txt -i https://pypi.tuna.tsinghua.edu.cn/simple
+.venv\Scripts\pip install -r requirements-dev.txt -i https://pypi.tuna.tsinghua.edu.cn/simple
 
 cd webui
 npm install --registry=https://registry.npmmirror.com
